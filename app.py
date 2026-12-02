@@ -1,147 +1,179 @@
 import streamlit as st
 import pandas as pd
 
-# Настройка на страницата (задължително първа Streamlit команда)
+# Настройка на страницата
 st.set_page_config(
-    page_title="EduSpace | Учителски и ученически портал", 
-    page_icon="🎓", 
+    page_title="QUANTUM // EduCore OS", 
+    page_icon="⚡", 
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# --- МОДЕРЕН CSS ДИЗАЙН ---
+# --- КУБЪР-ТЕХНОЛОГИЧЕН CSS ДИЗАЙН ---
 st.markdown("""
 <style>
-    /* Основни цветове и фон */
+    /* Основен фон и шрифтове */
     .stApp {
-        background-color: #f8fafc;
-        color: #1e293b;
+        background-color: #090d16;
+        color: #e2e8f0;
+        font-family: 'Inter', -apple-system, sans-serif;
     }
     
-    /* Стил за страничната лента */
+    /* Футуристичен Sidebar */
     [data-testid="stSidebar"] {
-        background-color: #ffffff;
-        border-right: 1px solid #e2e8f0;
+        background-color: #0f172a;
+        border-right: 1px solid #1e293b;
     }
     
-    /* Персонализирани заглавия */
+    /* Стилизиране на заглавията с лек светещ ефект */
     h1, h2, h3 {
         font-family: 'Inter', sans-serif;
-        color: #0f172a;
+        color: #f8fafc;
+        letter-spacing: -0.5px;
     }
     
-    /* Картовиден контейнер за уроци и секции */
-    .css-1r6slb0, div.stForm {
-        background: #ffffff;
-        border-radius: 12px;
+    h1 {
+        background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+    }
+
+    /* Стъклени панели (Glassmorphism containers) */
+    div.stForm, .tech-card, div[data-testid="stExpander"] {
+        background: rgba(15, 23, 42, 0.7) !important;
+        backdrop-filter: blur(12px);
+        border-radius: 14px;
         padding: 20px;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(56, 189, 248, 0.15);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
-    /* Бутони */
+    div[data-testid="stExpander"]:hover {
+        border-color: rgba(56, 189, 248, 0.4);
+        box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.3);
+    }
+    
+    /* Неонови технологични бутони */
     .stButton>button {
-        border-radius: 8px;
+        border-radius: 10px;
         font-weight: 600;
-        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-        color: white;
-        border: none;
-        padding: 0.5rem 1rem;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+        color: #ffffff;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        padding: 0.6rem 1.2rem;
+        box-shadow: 0 4px 20px rgba(2, 132, 199, 0.4);
         transition: all 0.3s ease;
-    }
-    .stButton>button:hover {
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-        box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
-        transform: translateY(-1px);
+        letter-spacing: 0.5px;
     }
     
-    /* Метрики и статистики */
-    .metric-card {
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        border: 1px solid #e2e8f0;
+    .stButton>button:hover {
+        background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+        box-shadow: 0 6px 25px rgba(14, 165, 233, 0.6);
+        border-color: rgba(56, 189, 248, 0.8);
+        transform: translateY(-2px);
+    }
+    
+    /* Инфо метрики в стил киберпространство */
+    .tech-metric {
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        padding: 22px;
+        border-radius: 14px;
         text-align: center;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Таблици */
+    dataframe, [data-testid="stDataFrame"] {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #1e293b;
     }
 </style>
 """, unsafe_allow_html=True)
 
-# --- ИНИЦИАЛИЗИРАНЕ НА ДАННИТЕ ---
+# --- ДАННИ НА СЕСИЯТА ---
 if "lessons" not in st.session_state:
     st.session_state.lessons = [
-        {"title": "Введение в програмирането с Python", "content": "Запознаване с основните типове данни, променливи и синтаксис."},
-        {"title": "Основи на базите данни", "content": "Как да съхраняваме и извличаме информация структурирано."}
+        {"title": "Квантови изчисления и алгоритми", "content": "Въведение в кубити, суперпозиция и квантово преплитане."},
+        {"title": "Невронни мрежи и Deep Learning", "content": "Архитектура на изкуствените невронни мрежи и трениране на модели."}
     ]
 if "students" not in st.session_state:
     st.session_state.students = {
-        "Иван Иванов": 5.50, 
-        "Мария Петрова": 6.00,
-        "Георги Георгиев": 4.75,
-        "Елена Димитрова": 5.25
+        "Александър Николов": 5.80, 
+        "Виктория Георгиева": 6.00,
+        "Калоян Петров": 5.25,
+        "Стела Василева": 5.90
     }
 if "messages" not in st.session_state:
     st.session_state.messages = [
-        {"role": "assistant", "content": "Здравейте! Аз съм Вашият интелигентен училищен асистент. Как мога да Ви помогна днес?"}
+        {"role": "assistant", "content": "⚡ **EduCore v2.5** инициализиран. Системата работи в оптимален режим. С какво мога да ви съдействам?"}
     ]
 
 # --- СТАНИЧНО МЕНЮ (SIDEBAR) ---
 with st.sidebar:
-    st.image("https://img.icons8.com/color/96/graduation-cap.png", width=70)
-    st.markdown("### **EduSpace Portal**")
-    st.markdown("Модерна среда за ученици и учители.")
+    st.markdown("<h2 style='text-align: center; color: #38bdf8; margin-bottom: 0;'>⚡ EduCore OS</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; font-size: 11px; color: #64748b; letter-spacing: 1px;'>QUANTUM EDUCATIONAL SUITE</p>", unsafe_allow_html=True)
     st.markdown("---")
     
     tab = st.radio(
-        "Навигация", 
-        ["📖 Уроци и Материали", "🎓 Ученици и Оценки", "💬 Интелигентен Чат"]
+        "Навигационен модул", 
+        ["📂 Учебни модули", "📊 Телеметрия (Оценки)", "🤖 Невро-Асистент"]
     )
     
     st.markdown("---")
-    st.markdown("<p style='font-size: 12px; color: #64748b;'>Системен статус: <span style='color: #10b981;'>●</span> Активна</p>", unsafe_allow_html=True)
+    st.markdown("""
+        <div style='background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 10px; border-radius: 8px; text-align: center;'>
+            <p style='font-size: 11px; color: #34d399; margin: 0;'>● СИСТЕМА: ОПЕРАТИВНА</p>
+            <p style='font-size: 9px; color: #64748b; margin: 2px 0 0 0;'>Протокол: Secure Web-Socket</p>
+        </div>
+    """, unsafe_allow_html=True)
 
 # ==========================================
 # СЕКЦИЯ 1: УРОЦИ И МАТЕРИАЛИ
 # ==========================================
-if tab == "📖 Уроци и Материали":
-    st.title("📖 Управление на уроци")
-    st.markdown("Създавайте, организирайте и преглеждайте учебни материали лесно и бързо.")
+if tab == "📂 Учебни модули":
+    st.title("📂 Управление на учебни модули")
+    st.markdown("Интерфейс за инжектиране и управление на образователни матрици и лекции.")
+    st.markdown("<br>", unsafe_allow_html=True)
     
     col1, col2 = st.columns([1, 1], gap="large")
     
     with col1:
-        st.markdown("### ➕ Добавяне на нов урок")
+        st.markdown("### ➕ Нов учебен модул")
         with st.form("lesson_form", clear_on_submit=True):
-            lesson_title = st.text_input("Заглавие на урока", placeholder="напр. Квантова физика - въведение")
-            lesson_content = st.text_area("Съдържание / Описание", placeholder="Въведете детайли или бележки към урока тук...")
-            submitted = st.form_submit_button("Публикувай урок")
+            lesson_title = st.text_input("Идентификатор / Заглавие", placeholder="напр. Киберсигурност v1.0")
+            lesson_content = st.text_area("Дата-съдържание / Описание", placeholder="Въведете съдържанието на модула тук...")
+            submitted = st.form_submit_button("Инжектирай модул")
             
             if submitted:
                 if lesson_title and lesson_content:
                     st.session_state.lessons.append({"title": lesson_title, "content": lesson_content})
-                    st.success(f"Урокът '{lesson_title}' беше добавен успешно!")
+                    st.success(f"Модул '{lesson_title}' беше успешно синхронизиран!")
                 else:
-                    st.warning("Моля, попълнете заглавието и съдържанието на урока.")
+                    st.warning("Моля, попълнете заглавието и съдържанието.")
 
     with col2:
-        st.subheader("📚 Налични уроци")
+        st.subheader("📚 Активни модули в мрежата")
         if not st.session_state.lessons:
-            st.info("Все още няма добавени уроци в системата.")
+            st.info("Няма налични модули в базата данни.")
         else:
             for i, lesson in enumerate(st.session_state.lessons):
-                with st.expander(f"📌 Урок {i+1}: {lesson['title']}"):
+                with st.expander(f"🔹 Модул 0{i+1}: {lesson['title']}"):
                     st.write(lesson["content"])
-                    st.markdown(f"<span style='font-size: 11px; color: #94a3b8;'>Индекс: #{i+1}</span>", unsafe_allow_html=True)
+                    st.markdown(f"<span style='font-size: 10px; color: #38bdf8; font-family: monospace;'>Хеш ID: #MOD-00{i+1}-SECURE</span>", unsafe_allow_html=True)
 
 # ==========================================
-# СЕКЦИЯ 2: УЧЕНИЦИ И ОЦЕНКИ
+# СЕКЦИЯ 2: УЧЕНИЦИ И ОЦЕНКИ (ТЕЛЕМЕТРИЯ)
 # ==========================================
-elif tab == "🎓 Ученици и Оценки":
-    st.title("🎓 Ученици и Оценки")
-    st.markdown("Управление на успеваемостта и справки за класа.")
+elif tab == "📊 Телеметрия (Оценки)":
+    st.title("📊 Телеметрия и Успеваемост")
+    st.markdown("Мониторинг на академичните постижения в реално време.")
+    st.markdown("<br>", unsafe_allow_html=True)
     
-    # Статистически карти в горната част
+    # Визуални метрик панели
     if st.session_state.students:
         total_students = len(st.session_state.students)
         avg_grade = sum(st.session_state.students.values()) / total_students
@@ -149,16 +181,16 @@ elif tab == "🎓 Ученици и Оценки":
         m1, m2 = st.columns(2)
         with m1:
             st.markdown(f"""
-                <div class="metric-card">
-                    <h4 style="color: #64748b; margin:0; font-size:14px;">Общ брой ученици</h4>
-                    <h2 style="color: #2563eb; margin:5px 0 0 0;">{total_students}</h2>
+                <div class="tech-metric">
+                    <p style="color: #94a3b8; margin:0; font-size:12px; font-family:monospace; text-transform:uppercase;">Активни субекти (Ученици)</p>
+                    <h2 style="color: #38bdf8; margin:8px 0 0 0; font-weight:800;">{total_students}</h2>
                 </div>
             """, unsafe_allow_html=True)
         with m2:
             st.markdown(f"""
-                <div class="metric-card">
-                    <h4 style="color: #64748b; margin:0; font-size:14px;">Среден успех на класа</h4>
-                    <h2 style="color: #10b981; margin:5px 0 0 0;">{avg_grade:.2f}</h2>
+                <div class="tech-metric">
+                    <p style="color: #94a3b8; margin:0; font-size:12px; font-family:monospace; text-transform:uppercase;">Индекс на справяне (Среден успех)</p>
+                    <h2 style="color: #34d399; margin:8px 0 0 0; font-weight:800;">{avg_grade:.2f}</h2>
                 </div>
             """, unsafe_allow_html=True)
         st.markdown("<br>", unsafe_allow_html=True)
@@ -166,68 +198,65 @@ elif tab == "🎓 Ученици и Оценки":
     col1, col2 = st.columns([1, 1], gap="large")
     
     with col1:
-        st.subheader("📝 Въвеждане / Редакция")
+        st.subheader("⚙️ Калибриране на оценка")
         with st.form("grade_form"):
-            student_name = st.text_input("Име и фамилия на ученик", placeholder="напр. Петър Петров")
-            grade = st.number_input("Оценка", min_value=2.0, max_value=6.0, step=0.5, value=5.5)
-            save_btn = st.form_submit_button("Запази оценка")
+            student_name = st.text_input("Идентификатор на ученик", placeholder="напр. Иван Иванов")
+            grade = st.number_input("Оценка (Метрика)", min_value=2.0, max_value=6.0, step=0.5, value=5.5)
+            save_btn = st.form_submit_button("Запази в мрежата")
             
             if save_btn:
                 if student_name.strip():
                     st.session_state.students[student_name] = grade
-                    st.success(f"Успешно записване: {student_name} -> {grade}")
+                    st.success(f"Записано: {student_name} -> {grade}")
                 else:
-                    st.warning("Моля, въведете валидно име на ученик.")
+                    st.warning("Моля, въведете име на субекта.")
 
     with col2:
-        st.subheader("📊 Таблица с оценките")
+        st.subheader("📈 Матрица с оценки")
         if st.session_state.students:
-            df = pd.DataFrame(list(st.session_state.students.items()), columns=["Ученик", "Оценка"])
-            # Сортиране по оценка низходящо по подразбиране
+            df = pd.DataFrame(list(st.session_state.students.items()), columns=["Субект (Ученик)", "Оценка"])
             df = df.sort_values(by="Оценка", ascending=False).reset_index(drop=True)
             st.dataframe(df, use_container_width=True, hide_index=True)
             
-            # Бутон за изчистване/нулиране при нужда
-            if st.button("🗑️ Изчисти всички записи"):
+            if st.button("🗑️ Изчисти цялата матрица"):
                 st.session_state.students = {}
                 st.rerun()
         else:
-            st.info("Няма въведени ученици в списъка.")
+            st.info("Няма данни в матрицата.")
 
 # ==========================================
-# СЕКЦИЯ 3: ЧАТ АСИСТЕНТ
+# СЕКЦИЯ 3: ЧАТ АСИСТЕНТ (НЕВРО-АССИСТЕНТ)
 # ==========================================
-elif tab == "💬 Интелигентен Чат":
-    st.title("💬 Училищен чат асистент")
-    st.markdown("Задавайте въпроси относно уроците, статуса на класа или системата.")
+elif tab == "🤖 Невро-Асистент":
+    st.title("🤖 Невро-Асистент v2")
+    st.markdown("Директен интерфейс за комуникация с вградения лингвистичен модул.")
+    st.markdown("<br>", unsafe_allow_html=True)
 
-    # Показване на историята на съобщенията
+    # Чат хронология
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-    # Поле за чат вход
-    if prompt := st.chat_input("Напишете въпрос тук... (напр. 'Колко урока има?')"):
-        # Добавяне на потребителското съобщение
+    # Вход за съобщения
+    if prompt := st.chat_input("Задайте въпрос към невро-асистента..."):
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.markdown(prompt)
 
-        # Интелигентен отговор на база ключови думи
+        # Логика за отговор
         prompt_lower = prompt.lower()
-        reply = f"Благодаря за въпроса! Получих съобщението: *'{prompt}'*. Системата работи отлично."
+        reply = f"Запитване: *'{prompt}'* е обработено успешно от ядрото на системата."
         
-        if "уроци" in prompt_lower or "урок" in prompt_lower:
+        if "уроци" in prompt_lower or "модул" in prompt_lower:
             count = len(st.session_state.lessons)
-            reply = f"📖 Към момента в платформата има качени **{count} урока**. Можете да ги разгледате в секция 'Уроци и Материали'."
-        elif "ученик" in prompt_lower or "оценк" in prompt_lower:
+            reply = f"⚡ Активните учебни модули в системата са точно **{count}**."
+        elif "ученик" in prompt_lower or "оценк" in prompt_lower or "успех" in prompt_lower:
             count_st = len(st.session_state.students)
             avg = sum(st.session_state.students.values()) / count_st if count_st > 0 else 0
-            reply = f"🎓 В системата са регистрирани **{count_st} ученици**, а средният успех на класа е **{avg:.2f}**."
-        elif "здравей" in prompt_lower or "привет" in prompt_lower:
-            reply = "Здравейте! Готов съм да ви съдействам с учебния процес днес. Какво бихте искали да направим?"
+            reply = f"📊 Анализът показва **{count_st}** регистрирани субекта със среден индекс на успеваемост **{avg:.2f}**."
+        elif "статус" in prompt_lower or "система" in prompt_lower:
+            reply = "🟢 Всички подсистеми функционират в нормален режим. Сигурността и криптирането са активни."
 
-        # Добавяне на отговора на асистента
         st.session_state.messages.append({"role": "assistant", "content": reply})
         with st.chat_message("assistant"):
             st.markdown(reply)
