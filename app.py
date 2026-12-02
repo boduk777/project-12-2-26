@@ -27,7 +27,7 @@ if tab == "Уроци (Lessons)":
         
         if submitted and lesson_title:
             st.session_state.lessons.append({"title": lesson_title, "content": lesson_content})
-           st.success(f"Урокът '{lesson_title}' беше добавен успешно!")
+            st.success(f"Урокът '{lesson_title}' беше добавен успешно!")
 
     st.subheader("Списък с уроци")
     if not st.session_state.lessons:
