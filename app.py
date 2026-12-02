@@ -1,11 +1,11 @@
 import streamlit as st
 import pandas as pd
 
-st.set_page_config(page_title="Teacher & Student Portal", layout="wide")
+st.set_page_config(page_title="Учителски и ученически портал", layout="wide")
 
-st.title("📚 Teacher & Student Portal")
+st.title("📚 Учителски и ученически портал")
 
-# Initialize Session State for data persistence during the session
+# Инициализиране на данните за сесията
 if "lessons" not in st.session_state:
     st.session_state.lessons = []
 if "students" not in st.session_state:
@@ -13,11 +13,14 @@ if "students" not in st.session_state:
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Sidebar Navigation
-tab = st.sidebar.radio("Навигация", ["Уроци (Lessons)", "Ученици и Оценки (Students & Grades)", "Чат (Chat)"])
+# Странично меню
+tab = st.sidebar.radio(
+    "Навигация", 
+    ["Уроци", "Ученици и Оценки", "Чат асистент"]
+)
 
-# --- TAB 1: LESSONS ---
-if tab == "Уроци (Lessons)":
+# --- СЕКЦИЯ 1: УРОЦИ ---
+if tab == "Уроци":
     st.header("📖 Управление на уроци")
     
     with st.form("lesson_form"):
@@ -37,8 +40,8 @@ if tab == "Уроци (Lessons)":
             with st.expander(f"Урок {i+1}: {lesson['title']}"):
                 st.write(lesson["content"])
 
-# --- TAB 2: STUDENTS & GRADES ---
-elif tab == "Ученици и Оценки (Students & Grades)":
+# --- СЕКЦИЯ 2: УЧЕНИЦИ И ОЦЕНКИ ---
+elif tab == "Ученици и Оценки":
     st.header("🎓 Ученици и Оценки")
     
     col1, col2 = st.columns(2)
@@ -63,24 +66,29 @@ elif tab == "Ученици и Оценки (Students & Grades)":
         else:
             st.info("Няма въведени ученици.")
 
-# --- TAB 3: CHAT ---
-elif tab == "Чат (Chat)":
-    st.header("💬 Ученически и учителски чат")
-    st.write("Задавайте въпроси или обсъждайте уроци в реално време тук.")
+# --- СЕКЦИЯ 3: ЧАТ АСИСТЕНТ (Без API ключ) ---
+elif tab == "Чат асистент":
+    st.header("💬 Училищен чат")
+    st.write("Тук можете да задавате въпроси или да водите дискусия.")
 
-    # Display chat messages
+    # Показване на историята на чата
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-    # Accept user input
-    if prompt := st.chat_input("Напишете съобщение..."):
+    # Поле за въвеждане на съобщение
+    if prompt := st.chat_input("Напишете съобщение тук..."):
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.markdown(prompt)
 
-        # Simple automated response simulation (or echo)
-        response = f"Системата регистрира съобщението: '{prompt}'"
-        st.session_state.messages.append({"role": "assistant", "content": response})
+        # Автоматичен отговор без външни API ключове
+        reply = f"Получих вашето съобщение: '{prompt}'. Системата работи нормално!"
+        
+        # Може да добавим елементарна логика, ако питат за уроци
+        if "уроци" in prompt.lower():
+            reply = f"Към момента имате добавени {len(st.session_state.lessons)} урока в системата."
+
+        st.session_state.messages.append({"role": "assistant", "content": reply})
         with st.chat_message("assistant"):
-            st.markdown(response)
+            st.markdown(reply)
